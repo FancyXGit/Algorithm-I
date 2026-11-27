@@ -1,0 +1,30 @@
+# ===== 编译产物 =====
+*.class
+out/
+bin/
+
+# ===== IDE / 课程工具配置与三方库 =====
+# .lift/ 内含 algs4.jar、checkstyle-lift.jar 等，换机器后需自行准备：
+#   curl -LO https://algs4.cs.princeton.edu/code/algs4.jar  ->  放到 1-HelloWorld/.lift/
+.idea/
+*.iml
+.lift/
+
+# ===== 教材数据文件（从 algs4.cs.princeton.edu/code 下载）=====
+*.txt
+
+# ===== 课程素材图片 =====
+logo.png
+
+# ===== 打包 / 提交用压缩包（Coursera 上传用的 zip 不入库）=====
+*.zip
+
+# ===== 系统 / 临时垃圾（含 hs_err_pid*.log、replay_pid*.log 等 JVM 崩溃日志）=====
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.tmp
+*.log
+*.orig
+*.rej
