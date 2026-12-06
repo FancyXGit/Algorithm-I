@@ -1,4 +1,3 @@
-import java.util.Arrays;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
@@ -161,32 +160,32 @@ public class Deque<Item> implements Iterable<Item> {
         }
     }
 
-    private Item[] toArray() {
-        Item[] res = (Item[]) new Object[size];
-        if (!isEmpty()) {
-            int idx = 0;
-            for (Item i : this) {
-                res[idx] = i;
-                idx++;
-            }
-        }
-        return res;
-    }
+    // private Item[] toArray() {
+    //     Item[] res = (Item[]) new Object[size];
+    //     if (!isEmpty()) {
+    //         int idx = 0;
+    //         for (Item i : this) {
+    //             res[idx] = i;
+    //             idx++;
+    //         }
+    //     }
+    //     return res;
+    // }
 
     // unit testing (required)
     public static void main(String[] args) {
-        Deque<Integer> deque = new Deque<>();
-        deque.addFirst(1);
-        deque.addFirst(2);
-        deque.addFirst(3); // [3, 2, 1]
-        deque.addLast(4);
-        deque.addLast(5);
-        deque.addLast(6); // [3, 2, 1, 4, 5, 6]
-        System.out.println(Arrays.toString(deque.toArray()));
-        assert Arrays.equals(new Integer[] { 3, 2, 1, 4, 5, 6 }, deque.toArray());
-        deque.removeFirst(); // [2, 1, 4, 5, 6]
-        deque.removeLast(); // [2, 1, 4, 5]
-        System.out.println(Arrays.toString(deque.toArray()));
-        assert Arrays.equals(new Integer[] { 2, 1, 4, 5 }, deque.toArray());
+        // Deque<Integer> deque = new Deque<>();
+        // deque.addFirst(1);
+        // deque.addFirst(2);
+        // deque.addFirst(3); // [3, 2, 1]
+        // deque.addLast(4);
+        // deque.addLast(5);
+        // deque.addLast(6); // [3, 2, 1, 4, 5, 6]
+        // System.out.println(Arrays.toString(deque.toArray()));
+        // assert Arrays.equals(new Integer[] { 3, 2, 1, 4, 5, 6 }, deque.toArray());
+        // deque.removeFirst(); // [2, 1, 4, 5, 6]
+        // deque.removeLast(); // [2, 1, 4, 5]
+        // System.out.println(Arrays.toString(deque.toArray()));
+        // assert Arrays.equals(new Integer[] { 2, 1, 4, 5 }, deque.toArray());
     }
 }

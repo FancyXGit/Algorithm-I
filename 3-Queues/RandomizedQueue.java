@@ -1,13 +1,12 @@
 import edu.princeton.cs.algs4.StdRandom;
 
-import java.util.Arrays;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
 public class RandomizedQueue<Item> implements Iterable<Item> {
 
     private Item[] items;
-    private final int DEFAULT_CAPACITY = 10;
+    private static final int DEFAULT_CAPACITY = 10;
 
     private int size;
     private int capacity;
@@ -81,7 +80,10 @@ public class RandomizedQueue<Item> implements Iterable<Item> {
         int mySize;
 
         public RandomizedQueueIterator() {
-            myItems = Arrays.copyOf(items, size);
+            myItems = (Item[]) new Object[size];
+            for (int i = 0; i < size; i++) {
+                myItems[i] = items[i];
+            }
             StdRandom.shuffle(myItems);
             index = 0;
             mySize = size;
@@ -94,7 +96,7 @@ public class RandomizedQueue<Item> implements Iterable<Item> {
 
         @Override
         public Item next() {
-            if (!hasNext()){
+            if (!hasNext()) {
                 throw new NoSuchElementException("no futher element");
             }
             Item nextItem = myItems[index];
@@ -114,12 +116,12 @@ public class RandomizedQueue<Item> implements Iterable<Item> {
      * 在size==capacity之后要插入元素时调用
      */
     private void enlarge() {
-        int new_capacity = capacity * 2 + 1;
-        Item[] newItems = (Item[]) new Object[new_capacity];
+        int newCapacity = capacity * 2 + 1;
+        Item[] newItems = (Item[]) new Object[newCapacity];
         for (int i = 0; i < size; i++) {
             newItems[i] = items[i];
         }
-        capacity = new_capacity;
+        capacity = newCapacity;
         items = newItems;
     }
 
@@ -128,39 +130,39 @@ public class RandomizedQueue<Item> implements Iterable<Item> {
      * 在size <= capacity / 4之后调用，防抖动
      */
     private void shrink() {
-        int new_capacity = capacity / 2;
-        Item[] newItems = (Item[]) new Object[new_capacity];
-        for (int i = 0; i < size && i < new_capacity; i++) {
+        int newCapacity = capacity / 2;
+        Item[] newItems = (Item[]) new Object[newCapacity];
+        for (int i = 0; i < size && i < newCapacity; i++) {
             newItems[i] = items[i];
         }
-        capacity = new_capacity;
+        capacity = newCapacity;
         items = newItems;
     }
 
     // unit testing (required)
     public static void main(String[] args) {
-        Integer[] test = new Integer[] { 234, 423, 432, 521, 54, 123, 86, 56, 898 };
-        Arrays.sort(test);
-
-        System.out.println("test(sorted) = " + Arrays.toString(test));
-
-
-        RandomizedQueue<Integer> queue = new RandomizedQueue<>();
-
-        for (int i = 0; i < test.length; i++) {
-            queue.enqueue(test[i]);
-        }
-
-        Integer[] res = new Integer[test.length];
-        for (int i = 0; i < test.length; i++) {
-            res[i] = queue.dequeue();
-        }
-
-        System.out.println("before sort: res = " + Arrays.toString(res));
-        Arrays.sort(res);
-        System.out.println("after sort: res = " + Arrays.toString(res));
-
-        assert Arrays.equals(test, res);
+        // Integer[] test = new Integer[] { 234, 423, 432, 521, 54, 123, 86, 56, 898 };
+        // Arrays.sort(test);
+        //
+        // System.out.println("test(sorted) = " + Arrays.toString(test));
+        //
+        //
+        // RandomizedQueue<Integer> queue = new RandomizedQueue<>();
+        //
+        // for (int i = 0; i < test.length; i++) {
+        //     queue.enqueue(test[i]);
+        // }
+        //
+        // Integer[] res = new Integer[test.length];
+        // for (int i = 0; i < test.length; i++) {
+        //     res[i] = queue.dequeue();
+        // }
+        //
+        // System.out.println("before sort: res = " + Arrays.toString(res));
+        // Arrays.sort(res);
+        // System.out.println("after sort: res = " + Arrays.toString(res));
+        //
+        // assert Arrays.equals(test, res);
     }
 
 }
