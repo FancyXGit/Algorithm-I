@@ -12,9 +12,10 @@ bin/
 
 # ===== 教材数据文件（从 algs4.cs.princeton.edu/code 下载）=====
 *.txt
+CREDITS
 
 # ===== 课程素材图片 =====
-logo.png
+*.png
 
 # ===== 打包 / 提交用压缩包（Coursera 上传用的 zip 不入库）=====
 *.zip
